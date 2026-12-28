@@ -1,0 +1,39 @@
+
+---
+- name: Employee API Business Validation
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    api_url: "http://web01:5000"
+    employee_id: 101
+    expected_department: "DevOps"
+
+  tasks:
+
+    - name: Fetch employee details
+      ansible.builtin.uri:
+        url: "{{ api_url }}/employees/{{ employee_id }}"
+        method: GET
+        return_content: true
+        status_code: 200
+      register: api_response
+
+    - name: Display API response
+      ansible.builtin.debug:
+        var: api_response.json
+
+    - name: Validate employee business data
+      ansible.builtin.assert:
+        that:
+          - api_response.status == 200
+          - api_response.json.id | int == employee_id | int
+          - api_response.json.department == expected_department
+        success_msg: "Employee business validation successful"
+        fail_msg: "Employee business validation failed"
+
+    - name: Display final confirmation
+      ansible.builtin.debug:
+        msg: "All API validations completed successfully"
+
