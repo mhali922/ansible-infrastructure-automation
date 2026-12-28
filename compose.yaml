@@ -1,0 +1,30 @@
+services:
+
+  controller:
+    build: ./controller
+    container_name: ansible-controller
+    hostname: controller
+    volumes:
+      - ./ansible:/ansible
+    networks:
+      - ansible-network
+
+  web01:
+    build: ./managed
+    container_name: web01
+    hostname: web01
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - ansible-network
+
+  db01:
+    build: ./managed
+    container_name: db01
+    hostname: db01
+    networks:
+      - ansible-network
+
+networks:
+  ansible-network:
+    driver: bridge

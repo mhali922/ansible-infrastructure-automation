@@ -1,0 +1,35 @@
+---
+- name: Employee API Validation
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    api_url: "http://web01:5000"
+    employee_id: 102
+
+  tasks:
+
+    - name: Fetch employee details
+      ansible.builtin.uri:
+        url: "{{ api_url }}/employees/{{ employee_id }}"
+        method: GET
+        return_content: true
+        status_code: 200
+      register: api_response
+
+    - name: Display complete API response
+      ansible.builtin.debug:
+        var: api_response
+
+    - name: Display employee name
+      ansible.builtin.debug:
+        msg: "Employee Name is {{ api_response.json.name }}"
+
+    - name: Display employee department
+      ansible.builtin.debug:
+        msg: "Department is {{ api_response.json.department }}"
+
+    - name: Display HTTP status code
+      ansible.builtin.debug:
+        msg: "HTTP Status Code is {{ api_response.status }}"
