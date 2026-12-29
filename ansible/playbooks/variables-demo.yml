@@ -1,0 +1,15 @@
+---
+- name: Learn Ansible Variables
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    api_host: web01
+    api_port: 5000
+    employee_id: 101
+
+  tasks:
+    - name: Display API URL
+      ansible.builtin.debug:
+        msg: "http://{{ api_host }}:{{ api_port }}/employees/{{ employee_id }}"

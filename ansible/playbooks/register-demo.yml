@@ -1,0 +1,24 @@
+---
+- name: Learn Ansible Register
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    api_url: "http://web01:5000/employees/101"
+
+  tasks:
+    - name: Call Employee API
+      ansible.builtin.uri:
+        url: "{{ api_url }}"
+        method: GET
+        return_content: true
+      register: api_response
+
+    - name: Display API Response
+      ansible.builtin.debug:
+        var: api_response
+
+    - name: Display Employee Name
+      ansible.builtin.debug:
+        msg: "{{ api_response.json.name }}"
